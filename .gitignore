@@ -1,0 +1,12 @@
+# 排除生圖與本機同步工具腳本
+assets/hd2d/*.js
+assets/hd2d/*.mjs
+assets/hd2d/*.json
+assets/hd2d/*.md
+
+# 排除環境變數與系統暫存檔
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
