@@ -4,8 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#070912">
-<meta name="description" content="《水滸傳》金聖歎七十回本 · 次世代 AI 視覺 2.5D HD-2D 像素動畫版：全 71 話立體微縮演出。">
-<title>水滸傳 ‧ AI 視覺 2.5D 說書漫畫版</title>
+<meta name="description" content="《水滸傳》金聖歎七十回本 ‧ 全 71 話 2.5D微縮景深演出 × 水彩角色立繪，現代說書重構，手機電腦免安裝即看。">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='.55' stop-color='%23818cf8'/%3E%3Cstop offset='1' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%23070b18'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='url(%23g)' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-weight='800' font-family='Noto Sans TC,Microsoft JhengHei,sans-serif' fill='%23f8fafc'%3E%E6%BB%B8%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="水滸傳 ‧ 2.5D 說書漫畫版">
+<meta property="og:title" content="水滸傳 ‧ 全 71 話 2.5D微縮景深演出 × 水彩角色立繪">
+<meta property="og:description" content="金聖歎七十回本現代說書重構：全 71 話專屬 2.5D 微縮景深場景與 40 位水彩角色立繪，跨裝置免安裝即看。">
+<meta property="og:url" content="https://boner1234.github.io/shuihu/">
+<meta property="og:image" content="https://boner1234.github.io/shuihu/assets/hd2d/og-cover.jpg">
+<meta property="og:image:secure_url" content="https://boner1234.github.io/shuihu/assets/hd2d/og-cover.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="水滸傳 ‧ 全 71 話 2.5D微縮景深演出 × 水彩角色立繪">
+<meta name="twitter:description" content="金聖歎七十回本現代說書重構：全 71 話專屬 2.5D 微縮景深場景與 40 位水彩角色立繪。">
+<meta name="twitter:image" content="https://boner1234.github.io/shuihu/assets/hd2d/og-cover.jpg">
+<title>水滸傳 ‧ 2.5D 說書漫畫版</title>
 <style>
 /* =====================================================================
    水滸傳 ‧ 金聖歎七十回 ‧ AI 次世代暗黑極光玻璃介面版
@@ -192,6 +208,8 @@ body.started .hud,body.started .nextbtn{opacity:1}
 .tocbtn{display:flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border-radius:999px;font-weight:600;font-size:.88rem;letter-spacing:.1em}
 .tocbtn svg{width:17px;height:17px;color:var(--cyan)}
 .hud-r{display:flex;align-items:center;gap:8px}
+.sharebtn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;font-weight:600;font-size:.84rem;letter-spacing:.08em}
+.sharebtn svg{width:15px;height:15px;color:var(--cyan)}
 .progress{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 16px 9px;border-radius:14px;font-family:var(--mono);white-space:nowrap;cursor:pointer}
 .progress b{font-size:.86rem;letter-spacing:.08em;font-weight:600;color:#e0f2fe}
 .progress .bar{width:100%;min-width:102px;height:3px;border-radius:999px;background:rgba(148,163,184,.2);overflow:hidden}
@@ -199,7 +217,11 @@ body.started .hud,body.started .nextbtn{opacity:1}
 .nextbtn{position:fixed;z-index:60;right:clamp(14px,3vw,28px);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:.84rem;letter-spacing:.1em;opacity:0;transition:opacity .7s .2s,border-color .2s,transform .15s}
 .nextbtn svg{width:15px;height:15px;color:var(--cyan);transition:transform .35s}
 .nextbtn.last svg{transform:rotate(180deg)}
-@media (max-width:420px){.tocbtn span{display:none}.tocbtn{padding:10px}.nextbtn span{display:none}.nextbtn{padding:10px}}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 64px);z-index:120;transform:translate(-50%,14px);padding:9px 18px;border-radius:999px;
+  background:rgba(12,18,34,.92);border:1px solid var(--border-hi);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  color:#e0f2fe;font-size:.84rem;letter-spacing:.05em;box-shadow:0 12px 32px rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:420px){.tocbtn span,.sharebtn span{display:none}.tocbtn,.sharebtn{padding:10px}.nextbtn span{display:none}.nextbtn{padding:10px}}
 
 /* ---------- 7. AI 玻璃側邊章回目錄 ---------- */
 .toc{position:fixed;inset:0;z-index:80;visibility:hidden}
@@ -220,6 +242,12 @@ body.started .hud,body.started .nextbtn{opacity:1}
 .toc-prog b{color:var(--cyan);font-size:1.05rem}
 .toc-bar{margin-top:8px;height:4px;border-radius:999px;background:rgba(148,163,184,.18);overflow:hidden}
 .toc-bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .5s}
+.toc-search-wrap{margin-top:12px;position:relative}
+.toc-search{width:100%;padding:8px 12px 8px 34px;border-radius:10px;border:1px solid var(--border);background:rgba(15,23,42,.72);color:var(--text);font:inherit;font-size:.86rem;outline:none;transition:border-color .2s,background .2s}
+.toc-search::placeholder{color:var(--muted)}
+.toc-search:focus{border-color:var(--border-hi);background:rgba(15,23,42,.92)}
+.toc-search-wrap svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--muted);pointer-events:none}
+.toc-empty{padding:24px 12px;text-align:center;color:var(--muted);font-size:.86rem}
 .toc-list{flex:1;overflow-y:auto;list-style:none;padding:10px 12px 26px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.24) transparent}
 .toc-list button{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid transparent;text-align:left;transition:background .2s,border-color .2s}
 .toc-list button:hover{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.22)}
@@ -232,7 +260,7 @@ body.started .hud,body.started .nextbtn{opacity:1}
 .toc-list li.tbd{margin:10px 10px 0;padding:12px;border:1px dashed var(--border);border-radius:12px;text-align:center;font-size:.86rem;color:var(--muted)}
 
 /* ---------- 8. 次世代 AI 啟動封面遮罩 ---------- */
-.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;color:var(--text);overflow:hidden;
+.gate{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:24px;text-align:center;color:var(--text);overflow-x:hidden;overflow-y:auto;
   background:
     radial-gradient(58% 52% at 22% 24%,rgba(56,189,248,.22) 0%,transparent 62%),
     radial-gradient(55% 52% at 78% 74%,rgba(168,85,247,.22) 0%,transparent 65%),
@@ -265,6 +293,9 @@ body.started .hud,body.started .nextbtn{opacity:1}
 .tip-m{display:none}
 @media (hover:none){.tip-m{display:inline}.tip-d{display:none}}
 .g-tip{margin-top:20px;font-family:var(--mono);font-size:.74rem;letter-spacing:.08em;color:var(--muted);animation:fadeUp .9s 1s backwards}
+.g-resume{margin-top:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.1);color:#bae6fd;font-size:.8rem;letter-spacing:.05em;transition:background .2s,border-color .2s;animation:fadeUp .9s .9s backwards}
+.g-resume:hover{background:rgba(56,189,248,.2);border-color:rgba(56,189,248,.6);color:#fff}
+.g-resume[hidden]{display:none}
 .g-disclaimer{margin-top:16px;padding:8px 14px;border-radius:10px;border:1px solid rgba(251,191,36,.24);background:rgba(251,191,36,.06);font-size:.74rem;line-height:1.6;letter-spacing:.04em;color:#cbd5e1;animation:fadeUp .9s 1.12s backwards}
 .g-disclaimer b{color:var(--amber);font-weight:600;margin-right:4px}
 
@@ -300,9 +331,10 @@ body.started .hud,body.started .nextbtn{opacity:1}
   <div class="g-in">
     <p class="g-kick">WATER MARGIN ‧ AI HD-2D EDITION</p>
     <div class="g-head"><div class="g-sun" aria-hidden="true"></div><h1 class="g-title" id="gTitle">水滸傳</h1></div>
-    <p class="g-sub">金聖歎七十回本 ‧ 現代說書重構。<br>全 71 話 2.5D 歧路旅人微縮景深演出 × 生島直樹水彩角色立繪。</p>
-    <button class="g-btn" id="gOn" type="button"><span class="g-seal" aria-hidden="true"><span>開講</span></span><span class="g-txt"><b>進入說書現場</b><small>全 71 話 HD-2D 微縮動畫完整收錄</small></span></button>
-    <p class="g-tip"><span class="tip-m">上下滑動換話 ‧ 傾斜細賞 2.5D 景深</span><span class="tip-d">滾輪或 ↑ ↓ 換話 ‧ T 目錄 ‧ 滑鼠移動可細賞 2.5D 視差</span></p>
+    <p class="g-sub">金聖歎七十回本 ‧ 現代說書重構。<br>全 71 話 2.5D微縮景深演出 × 水彩角色立繪。</p>
+    <button class="g-btn" id="gOn" type="button"><span class="g-seal" aria-hidden="true"><span>開講</span></span><span class="g-txt"><b>進入說書現場</b><small>全 71 話 2.5D 微縮動畫完整收錄</small></span></button>
+    <button class="g-resume" id="gResume" type="button" hidden></button>
+    <p class="g-tip"><span class="tip-m">上下滑動換話 ‧ 傾斜細賞 2.5D 景深</span><span class="tip-d">滾輪或 ↑ ↓ 換話 ‧ T 目錄 ‧ H 純淨模式 ‧ 滑鼠移動可細賞 2.5D 視差</span></p>
     <p class="g-disclaimer" role="note"><b>免責聲明：</b>本作品為 AI 測試專案，僅供技術展示與個人交流，非商業用途。</p>
   </div>
 </div>
@@ -313,9 +345,13 @@ body.started .hud,body.started .nextbtn{opacity:1}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>目錄</span>
   </button>
   <div class="hud-r">
+    <button class="sharebtn pill" id="shareBtn" type="button" aria-label="分享本話連結" title="複製或分享連結至 LINE / FB">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg><span>分享</span>
+    </button>
     <div class="progress pill" id="progBox" role="button" tabindex="0" aria-label="開啟目錄"><b id="progTxt">第 01 / 71 話</b><span class="bar"><i id="progBar"></i></span></div>
   </div>
 </header>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <button class="nextbtn pill" id="nextBtn" type="button" aria-label="下一話"><span>下一話</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
 
 <div class="toc" id="toc" role="dialog" aria-modal="true" aria-labelledby="tocTitle">
@@ -325,6 +361,10 @@ body.started .hud,body.started .nextbtn{opacity:1}
       <div class="toc-title"><h2 id="tocTitle">章回目錄</h2><button class="toc-close" type="button" data-close aria-label="關閉目錄">✕</button></div>
       <p class="toc-prog" id="tocProg"></p>
       <div class="toc-bar"><i id="tocBar"></i></div>
+      <div class="toc-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+        <input class="toc-search" id="tocSearch" type="search" placeholder="搜尋話數、角色或回目（如：武松、林沖）" autocomplete="off" aria-label="搜尋章回目錄">
+      </div>
     </div>
     <ol class="toc-list" id="tocList"></ol>
   </aside>
@@ -1126,15 +1166,15 @@ const HD2D = (() => {
       g.fillStyle = fg; g.fillRect(0, hy - 34, CW, 76);
     }
 
-    /* ---- 經典 JRPG 對話框 ＋ 生島直樹厚塗水彩角色立繪登場 ---- */
-    function drawJRPGDialogue(g, speakerKey, text, alpha, side) {
+    /* ---- 經典 JRPG 對話框 ＋ 水彩角色立繪登場（支援每話客製化真名 customName） ---- */
+    function drawJRPGDialogue(g, speakerKey, text, alpha, side, customName) {
       if (!text || alpha <= 0.02) return;
       g.save();
       const a = clamp(alpha, 0, 1);
       g.globalAlpha = a;
       const slide = (1 - a) * 14;
 
-      // 1. 左側或右側浮現生島直樹厚塗水彩立繪卡（3:4 比例，118×156，cover 等比不變形＋古銅雙金框＋角色名牌）
+      // 1. 左側或右側浮現水彩立繪卡（3:4 比例，118×156，cover 等比不變形＋古銅雙金框＋角色名牌）
       const pw = 118, ph = 156;
       const px0 = side === 'right' ? CW - pw - 20 + slide : 20 - slide;
       const py0 = CH - ph - 18;
@@ -1159,7 +1199,7 @@ const HD2D = (() => {
           g.fillStyle = vg; g.fillRect(px0, py0 + ph - 34, pw, 34);
           g.strokeStyle = '#2c1f14'; g.lineWidth = 3.5; g.strokeRect(px0 + 1.5, py0 + 1.5, pw - 3, ph - 3);
           g.strokeStyle = '#e6c168'; g.lineWidth = 1.5; g.strokeRect(px0 + 4, py0 + 4, pw - 8, ph - 8);
-          const spName = (HEROES[speakerKey] && HEROES[speakerKey].name) || '';
+          const spName = customName || (HEROES[speakerKey] && HEROES[speakerKey].name) || '';
           if (spName) {
             g.fillStyle = '#fff5dc'; g.font = 'bold 12px "Noto Sans TC","PingFang TC",sans-serif';
             g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -1796,17 +1836,18 @@ const HD2D = (() => {
           drawSfxBanner(ctx, CW * .5, 70, sc.sfx, sfxProg, sfxStyle);
         }
 
-        // === 經典《歧路旅人》JRPG 對話框 ＋ 生島直樹厚塗水彩立繪（第 1、2、4 幕輪流出場） ===
+        // === JRPG 對話框 ＋ 水彩立繪（第 1、2、4 幕輪流出場，優先顯示每話專屬原著角色真名） ===
         if (elapsed >= 0.6 && elapsed < 3.2 && sc.lines[0]) {
           const a = Math.min((elapsed - 0.6) / .38, (3.2 - elapsed) / .38, 1);
-          drawJRPGDialogue(ctx, sc.hero, sc.lines[0], a, 'left');
+          drawJRPGDialogue(ctx, sc.hero, sc.lines[0], a, 'left', sc.heroName);
         } else if (elapsed >= 3.4 && elapsed < 5.9 && sc.lines[1]) {
           const a = Math.min((elapsed - 3.4) / .38, (5.9 - elapsed) / .38, 1);
-          const spk = sc.foe !== 'tiger' && sc.foe !== 'bird' ? sc.foe : sc.hero;
-          drawJRPGDialogue(ctx, spk, sc.lines[1], a, spk === sc.hero ? 'left' : 'right');
+          const isFoe = sc.foe !== 'tiger' && sc.foe !== 'bird';
+          const spk = isFoe ? sc.foe : sc.hero;
+          drawJRPGDialogue(ctx, spk, sc.lines[1], a, isFoe ? 'right' : 'left', isFoe ? sc.foeName : sc.heroName);
         } else if (elapsed >= 9.5 && elapsed < 11.8 && sc.lines[2]) {
           const a = Math.min((elapsed - 9.5) / .38, (11.8 - elapsed) / .38, 1);
-          drawJRPGDialogue(ctx, sc.hero, sc.lines[2], a, 'left');
+          drawJRPGDialogue(ctx, sc.hero, sc.lines[2], a, 'left', sc.heroName);
         }
       }
 
@@ -1854,7 +1895,7 @@ const episodes = [
   ],
   quote: '「封條是貼給凡人看的；偏偏有位太尉，把它當成了邀請函。」',
   themeEffect: 'ink',
-  hd2d: {"env":"temple","act":"sealBlast","hero":"hong","foe":"taoist","prop":"stele","sign":"伏魔之殿","sfx":"轟！百魔出世！","lines":["太尉！萬萬開不得！","遇洪而開？是在等我！","天罡地煞破印沖天！"]}
+  hd2d: {"env":"temple","act":"sealBlast","hero":"hong","foe":"taoist","prop":"stele","sign":"伏魔之殿","sfx":"轟！百魔出世！","lines":["太尉！萬萬開不得！","遇洪而開？是在等我！","天罡地煞破印沖天！"],"foeName":"真人住持"}
 },
 /* ───────────── 第 2 話 ───────────── */
 {
@@ -1914,7 +1955,7 @@ const episodes = [
   ],
   quote: '「放下屠刀可以立地成佛；放下酒碗？魯大師辦不到。」',
   themeEffect: 'snow',
-  hd2d: {"env":"snowTemple","act":"kickGate","hero":"lu","foe":"guard","prop":"gourd","sign":"文殊院","sfx":"醉踹山門！","lines":["開門！洒家回來了！","泥塑金剛也擋路？","轟隆！山門碎滿地！"]}
+  hd2d: {"env":"snowTemple","act":"kickGate","hero":"lu","foe":"guard","prop":"gourd","sign":"文殊院","sfx":"醉踹山門！","lines":["開門！洒家回來了！","泥塑金剛也擋路？","轟隆！山門碎滿地！"],"foeName":"五台僧眾"}
 },
 /* ───────────── 第 6 話 ───────────── */
 {
@@ -1959,7 +2000,7 @@ const episodes = [
   ],
   quote: '「拔得起百年老柳，拔不掉官場爛根。」',
   themeEffect: 'willow',
-  hd2d: {"env":"willow","act":"uprootTree","hero":"lu","foe":"guard","prop":"willow","sign":"相國寺菜園","sfx":"倒拔垂楊柳！","lines":["這烏鴉吵死洒家了！","直裰一脫，起——！","神力！整棵連根拔起！"]}
+  hd2d: {"env":"willow","act":"uprootTree","hero":"lu","foe":"guard","prop":"willow","sign":"相國寺菜園","sfx":"倒拔垂楊柳！","lines":["這烏鴉吵死洒家了！","直裰一脫，起——！","神力！整棵連根拔起！"],"foeName":"潑皮眾"}
 },
 /* ───────────── 第 9 話 ───────────── */
 {
@@ -1974,7 +2015,7 @@ const episodes = [
   ],
   quote: '「官府押你上絕路，兄弟一杖打出活路。」',
   themeEffect: 'ink',
-  hd2d: {"env":"mist","act":"staffRescue","hero":"lu","foe":"guard","ally":"linchong","prop":"pine","sign":"野豬林","sfx":"禪杖救林沖！","lines":["明年今日是你的週年！","鏘！鐵禪杖天降！","洒家跟你們很久了！"]}
+  hd2d: {"env":"mist","act":"staffRescue","hero":"lu","foe":"guard","ally":"linchong","prop":"pine","sign":"野豬林","sfx":"禪杖救林沖！","lines":["明年今日是你的週年！","鏘！鐵禪杖天降！","洒家跟你們很久了！"],"foeName":"董超薛霸"}
 },
 /* ───────────── 第 10 話 ───────────── */
 {
@@ -1989,7 +2030,7 @@ const episodes = [
   ],
   quote: '「真正的高手不爭口舌，一棒之間，讓你自己閉嘴。」',
   themeEffect: 'snow',
-  hd2d: {"env":"manor","act":"sweepDuel","hero":"linchong","foe":"villain","ally":"chaijin","prop":"silver","sign":"柴家莊","sfx":"撥草尋蛇！","lines":["配軍也敢稱教頭？","看這招撥草尋蛇！","好棒法！大銀歸你！"]}
+  hd2d: {"env":"manor","act":"sweepDuel","hero":"linchong","foe":"zhoutong","ally":"chaijin","prop":"silver","sign":"柴家莊","sfx":"撥草尋蛇！","lines":["配軍也敢稱教頭？","看這招撥草尋蛇！","好棒法！大銀歸你！"],"foeName":"洪教頭"}
 },
 /* ───────────── 第 11 話 ───────────── */
 {
@@ -2004,7 +2045,7 @@ const episodes = [
   ],
   quote: '「大雪壓垮了草廳，也燒斷了林教頭最後一絲幻想。」',
   themeEffect: 'snow',
-  hd2d: {"env":"snowNight","act":"snowSpear","hero":"linchong","foe":"villain","prop":"fire","sign":"山神廟","sfx":"風雪山神廟！","lines":["草料場怎麼起火了？","原來是陸謙害我！","雪夜挺槍上梁山！"]}
+  hd2d: {"env":"snowNight","act":"snowSpear","hero":"linchong","foe":"villain","prop":"fire","sign":"山神廟","sfx":"風雪山神廟！","lines":["草料場怎麼起火了？","原來是陸謙害我！","雪夜挺槍上梁山！"],"foeName":"陸謙"}
 },
 /* ───────────── 第 12 話 ───────────── */
 {
@@ -2019,7 +2060,7 @@ const episodes = [
   ],
   quote: '「寶刀原想立戰功，偏偏先拿來清除了街頭垃圾。」',
   themeEffect: 'dust',
-  hd2d: {"env":"bridge","act":"slashDuel","hero":"yangzhi","foe":"villain","prop":"none","sign":"天漢州橋","sfx":"寶刀斬牛二！","lines":["祖傳寶刀吹毛斷髮！","有種試試殺人不見血！","潑皮休得胡纏！"]}
+  hd2d: {"env":"bridge","act":"slashDuel","hero":"yangzhi","foe":"zhengtu","prop":"none","sign":"天漢州橋","sfx":"寶刀斬牛二！","lines":["祖傳寶刀吹毛斷髮！","有種試試殺人不見血！","潑皮休得胡纏！"],"foeName":"牛二"}
 },
 /* ───────────── 第 13 話 ───────────── */
 {
@@ -2064,7 +2105,7 @@ const episodes = [
   ],
   quote: '「三杯水酒一句話，吳學究一張嘴抵得過千軍萬馬。」',
   themeEffect: 'willow',
-  hd2d: {"env":"lake","act":"boatMeet","hero":"wuyong","foe":"fisher","ally":"gongsun","prop":"boat","sign":"石碣村","sfx":"七星聚義！","lines":["三阮兄弟久違了！","這腔熱血賣與識貨的！","入雲龍到！七星齊聚！"]}
+  hd2d: {"env":"lake","act":"boatMeet","hero":"wuyong","foe":"fisher","ally":"gongsun","prop":"boat","sign":"石碣村","sfx":"七星聚義！","lines":["三阮兄弟久違了！","這腔熱血賣與識貨的！","入雲龍到！七星齊聚！"],"foeName":"阮氏三雄"}
 },
 /* ───────────── 第 16 話 ───────────── */
 {
@@ -2094,7 +2135,7 @@ const episodes = [
   ],
   quote: '「硬闖打不開的寨門，演一場苦肉計就自己開了。」',
   themeEffect: 'leaves',
-  hd2d: {"env":"mountain","act":"heroDuel","hero":"lu","foe":"villain","ally":"yangzhi","prop":"none","sign":"寶珠寺","sfx":"雙奪二龍山！","lines":["假裝綁著上山獻禮！","蹦斷繩索奪回禪杖！","二龍山從此姓魯楊！"]}
+  hd2d: {"env":"mountain","act":"heroDuel","hero":"lu","foe":"zhoutong","ally":"yangzhi","prop":"none","sign":"寶珠寺","sfx":"雙奪二龍山！","lines":["假裝綁著上山獻禮！","蹦斷繩索奪回禪杖！","二龍山從此姓魯楊！"],"foeName":"鄧龍"}
 },
 /* ───────────── 第 18 話 ───────────── */
 {
@@ -2124,7 +2165,7 @@ const episodes = [
   ],
   quote: '「職場小氣主管最怕遇上兩件事：真正的高手，和忍無可忍的老員工。」',
   themeEffect: 'fire',
-  hd2d: {"env":"hall","act":"slashDuel","hero":"linchong","foe":"villain","ally":"chaogai","prop":"flag","sign":"聚義廳","sfx":"怒火併王倫！","lines":["山寨糧少請另投他處！","嫉賢妒能留你何用！","請晁哥哥坐第一交椅！"]}
+  hd2d: {"env":"hall","act":"slashDuel","hero":"linchong","foe":"villain","ally":"chaogai","prop":"flag","sign":"聚義廳","sfx":"怒火併王倫！","lines":["山寨糧少請另投他處！","嫉賢妒能留你何用！","請晁哥哥坐第一交椅！"],"foeName":"王倫"}
 },
 /* ───────────── 第 20 話 ───────────── */
 {
@@ -2154,7 +2195,7 @@ const episodes = [
   ],
   quote: '「出門最怕忘帶兩樣東西：鑰匙，和裝著犯罪證據的招文袋。」',
   themeEffect: 'fireflies',
-  hd2d: {"env":"bedroom","act":"slashDuel","hero":"songjiang","foe":"girl","prop":"scroll","sign":"烏龍院","sfx":"怒搶梁山信！","lines":["好啊！你竟通梁山！","快把招文袋還給我！","官路斷絕走江湖！"]}
+  hd2d: {"env":"bedroom","act":"slashDuel","hero":"songjiang","foe":"girl","prop":"scroll","sign":"烏龍院","sfx":"怒搶梁山信！","lines":["好啊！你竟通梁山！","快把招文袋還給我！","官路斷絕走江湖！"],"foeName":"閻婆惜"}
 },
 /* ───────────── 第 22 話 ───────────── */
 {
@@ -2199,7 +2240,7 @@ const episodes = [
   ],
   quote: '「一根竹竿砸出風波，還好陽穀縣有個熱心賣梨小偵探。」',
   themeEffect: 'petals',
-  hd2d: {"env":"inn","act":"sweepDuel","hero":"yanqing","foe":"girl","prop":"none","sign":"王婆茶坊","sfx":"鄆哥鬧茶坊！","lines":["讓我進去賣雪梨！","小鬼休來壞我好事！","我去告訴武大郎！"]}
+  hd2d: {"env":"inn","act":"sweepDuel","hero":"yanqing","foe":"girl","prop":"none","sign":"王婆茶坊","sfx":"鄆哥鬧茶坊！","lines":["讓我進去賣雪梨！","小鬼休來壞我好事！","我去告訴武大郎！"],"heroName":"鄆哥","foeName":"潘金蓮"}
 },
 /* ───────────── 第 25 話 ───────────── */
 {
@@ -2214,7 +2255,7 @@ const episodes = [
   ],
   quote: '「壞人以為神不知鬼不覺，卻忘了人間還有留著證據的明白人。」',
   themeEffect: 'ink',
-  hd2d: {"env":"shop","act":"drinkMeet","hero":"villain","foe":"guard","prop":"scroll","sign":"武大炊餅鋪","sfx":"何九叔藏證！","lines":["此事天知地知你知！","不對勁，暗中收起證物！","靜待武二郎歸來！"]}
+  hd2d: {"env":"shop","act":"drinkMeet","hero":"villain","foe":"guard","prop":"scroll","sign":"武大炊餅鋪","sfx":"何九叔藏證！","lines":["此事天知地知你知！","不對勁，暗中收起證物！","靜待武二郎歸來！"],"heroName":"西門慶","foeName":"何九叔"}
 },
 /* ───────────── 第 26 話 ───────────── */
 {
@@ -2229,7 +2270,7 @@ const episodes = [
   ],
   quote: '「官衙的門關上了公道，武二郎就推開獅子樓的窗自己討。」',
   themeEffect: 'leaves',
-  hd2d: {"env":"city","act":"slashDuel","hero":"wusong","foe":"villain","prop":"none","sign":"獅子樓","sfx":"獅子樓復仇！","lines":["西門慶！納命來！","救命！打虎武松來了！","殺人者，打虎武松也！"]}
+  hd2d: {"env":"city","act":"slashDuel","hero":"wusong","foe":"villain","prop":"none","sign":"獅子樓","sfx":"獅子樓復仇！","lines":["西門慶！納命來！","救命！打虎武松來了！","殺人者，打虎武松也！"],"foeName":"西門慶"}
 },
 /* ───────────── 第 27 話 ───────────── */
 {
@@ -2244,7 +2285,7 @@ const episodes = [
   ],
   quote: '「黑店最怕遇上兩種客人：不吃藥的，和裝暈反殺的。」',
   themeEffect: 'leaves',
-  hd2d: {"env":"inn","act":"heroDuel","hero":"wusong","foe":"girl","prop":"wine","sign":"十字坡","sfx":"智破黑店！","lines":["客官吃包子喝碗酒！","裝暈反制母夜叉！","原來是武都頭！結拜！"]}
+  hd2d: {"env":"inn","act":"heroDuel","hero":"wusong","foe":"girl","prop":"wine","sign":"十字坡","sfx":"智破黑店！","lines":["客官吃包子喝碗酒！","裝暈反制母夜叉！","原來是武都頭！結拜！"],"foeName":"孫二娘"}
 },
 /* ───────────── 第 28 話 ───────────── */
 {
@@ -2259,7 +2300,7 @@ const episodes = [
   ],
   quote: '「什麼叫頂配保鑣面試？五百斤石墩往上拋再穩穩接住！」',
   themeEffect: 'dust',
-  hd2d: {"env":"courtyard","act":"uprootTree","hero":"wusong","foe":"guard","prop":"stone","sign":"安平寨","sfx":"單手舉五百斤！","lines":["休想討我半文錢！","看我拋起五百斤石墩！","神威！請助奪快活林！"]}
+  hd2d: {"env":"courtyard","act":"uprootTree","hero":"wusong","foe":"guard","prop":"stone","sign":"安平寨","sfx":"單手舉五百斤！","lines":["休想討我半文錢！","看我拋起五百斤石墩！","神威！請助奪快活林！"],"foeName":"施恩"}
 },
 /* ───────────── 第 29 話 ───────────── */
 {
@@ -2274,7 +2315,7 @@ const episodes = [
   ],
   quote: '「別人喝酒誤事，武二郎喝酒是開啟無雙外掛。」',
   themeEffect: 'petals',
-  hd2d: {"env":"inn","act":"threePunch","hero":"wusong","foe":"zhengtu","prop":"wine","sign":"快活林","sfx":"醉打蔣門神！","lines":["喝醉才有十分本事！","玉環步、鴛鴦腳！","饒命！快活林奉還！"]}
+  hd2d: {"env":"inn","act":"threePunch","hero":"wusong","foe":"zhengtu","prop":"wine","sign":"快活林","sfx":"醉打蔣門神！","lines":["喝醉才有十分本事！","玉環步、鴛鴦腳！","饒命！快活林奉還！"],"foeName":"蔣門神"}
 },
 /* ───────────── 第 30 話 ───────────── */
 {
@@ -2289,7 +2330,7 @@ const episodes = [
   ],
   quote: '「你以為把他送上了絕路，其實只是放虎歸城。」',
   themeEffect: 'ink',
-  hd2d: {"env":"bridge","act":"slashDuel","hero":"wusong","foe":"guard","prop":"none","sign":"飛雲浦","sfx":"掙枷鬧飛雲浦！","lines":["奉命在此送你上路！","喀嚓！徒手掙斷木枷！","回孟州找張都監算帳！"]}
+  hd2d: {"env":"bridge","act":"slashDuel","hero":"wusong","foe":"guard","prop":"none","sign":"飛雲浦","sfx":"掙枷鬧飛雲浦！","lines":["奉命在此送你上路！","喀嚓！徒手掙斷木枷！","回孟州找張都監算帳！"],"foeName":"殺手公差"}
 },
 /* ───────────── 第 31 話 ───────────── */
 {
@@ -2304,7 +2345,7 @@ const episodes = [
   ],
   quote: '「連復仇都要簽名留字，這份坦蕩全水滸只有武二郎。」',
   themeEffect: 'fireflies',
-  hd2d: {"env":"nightHall","act":"slashDuel","hero":"wusong","foe":"villain","prop":"none","sign":"鴛鴦樓","sfx":"血濺鴛鴦樓！","lines":["還敢在此飲酒慶功？","雙戒刀出鞘雪深仇！","從此改裝武行者！"]}
+  hd2d: {"env":"nightHall","act":"slashDuel","hero":"wusong","foe":"villain","prop":"none","sign":"鴛鴦樓","sfx":"血濺鴛鴦樓！","lines":["還敢在此飲酒慶功？","雙戒刀出鞘雪深仇！","從此改裝武行者！"],"foeName":"張都監"}
 },
 /* ───────────── 第 32 話 ───────────── */
 {
@@ -2319,7 +2360,7 @@ const episodes = [
   ],
   quote: '「出門在外走江湖，報出『及時雨』三個字就是頂級免死金牌。」',
   themeEffect: 'leaves',
-  hd2d: {"env":"mountain","act":"heroDuel","hero":"wusong","foe":"villain","ally":"songjiang","prop":"wine","sign":"白虎山","sfx":"孔莊逢宋江！","lines":["敢搶洒家好酒？吃拳！","住手！那是我兄弟武二！","兄弟重逢把酒言歡！"]}
+  hd2d: {"env":"mountain","act":"heroDuel","hero":"wusong","foe":"zhoutong","ally":"songjiang","prop":"wine","sign":"白虎山","sfx":"孔莊逢宋江！","lines":["敢搶洒家好酒？吃拳！","住手！那是我兄弟武二！","兄弟重逢把酒言歡！"],"foeName":"孔亮"}
 },
 /* ───────────── 第 33 話 ───────────── */
 {
@@ -2334,7 +2375,7 @@ const episodes = [
   ],
   quote: '「神射手勸架從不廢話，一箭定點，全場自動解散。」',
   themeEffect: 'fireflies',
-  hd2d: {"env":"city","act":"arrowSnipe","hero":"huarong","foe":"villain","prop":"none","sign":"清風寨","sfx":"小李廣神箭！","lines":["休想誣陷宋江哥哥！","看我先射門神花骨朵！","官兵嚇破膽全散了！"]}
+  hd2d: {"env":"city","act":"arrowSnipe","hero":"huarong","foe":"villain","prop":"none","sign":"清風寨","sfx":"小李廣神箭！","lines":["休想誣陷宋江哥哥！","看我先射門神花骨朵！","官兵嚇破膽全散了！"],"foeName":"劉高"}
 },
 /* ───────────── 第 34 話 ───────────── */
 {
@@ -2379,7 +2420,7 @@ const episodes = [
   ],
   quote: '「宋江走在江湖上，就算喝了蒙汗藥都有粉絲團及時趕來解毒。」',
   themeEffect: 'leaves',
-  hd2d: {"env":"inn","act":"drinkMeet","hero":"fisher","foe":"guard","ally":"songjiang","prop":"wine","sign":"揭陽嶺","sfx":"李俊救宋江！","lines":["這客人肥羊一隻！","快住手！那是宋公明！","急灌解藥跪拜哥哥！"]}
+  hd2d: {"env":"inn","act":"drinkMeet","hero":"fisher","foe":"guard","ally":"songjiang","prop":"wine","sign":"揭陽嶺","sfx":"李俊救宋江！","lines":["這客人肥羊一隻！","快住手！那是宋公明！","急灌解藥跪拜哥哥！"],"heroName":"李俊","foeName":"公差"}
 },
 /* ───────────── 第 37 話 ───────────── */
 {
@@ -2394,7 +2435,7 @@ const episodes = [
   ],
   quote: '「潯陽江上最刺激的點餐：差一秒變餛飩，結果變成了VIP迎賓會。」',
   themeEffect: 'fireflies',
-  hd2d: {"env":"river","act":"boatMeet","hero":"fisher","foe":"songjiang","ally":"zhutong","prop":"boat","sign":"潯陽江","sfx":"夜鬧潯陽江！","lines":["吃板刀麵還是餛飩？","住手！船上是及時雨！","潯陽水軍齊拜宋哥哥！"]}
+  hd2d: {"env":"river","act":"boatMeet","hero":"fisher","foe":"songjiang","ally":"zhutong","prop":"boat","sign":"潯陽江","sfx":"夜鬧潯陽江！","lines":["吃板刀麵還是餛飩？","住手！船上是及時雨！","潯陽水軍齊拜宋哥哥！"],"heroName":"張橫"}
 },
 /* ───────────── 第 38 話 ───────────── */
 {
@@ -2439,7 +2480,7 @@ const episodes = [
   ],
   quote: '「法場上最不需要戰術的戰術：先把李逵從樓頂空投下去！」',
   themeEffect: 'fire',
-  hd2d: {"env":"city","act":"heroDuel","hero":"likui","foe":"guard","ally":"chaogai","prop":"flag","sign":"江州法場","sfx":"黑旋風劫法場！","lines":["午時三刻正要行刑！","鐵牛從天而降揮雙斧！","梁山齊至白龍廟聚義！"]}
+  hd2d: {"env":"city","act":"heroDuel","hero":"likui","foe":"guard","ally":"chaogai","prop":"flag","sign":"江州法場","sfx":"黑旋風劫法場！","lines":["午時三刻正要行刑！","鐵牛從天而降揮雙斧！","梁山齊至白龍廟聚義！"],"foeName":"江州官兵"}
 },
 /* ───────────── 第 41 話 ───────────── */
 {
@@ -2454,7 +2495,7 @@ const episodes = [
   ],
   quote: '「多管閒事害人命，半夜坐船就得準備好迎接梁山水軍。」',
   themeEffect: 'fire',
-  hd2d: {"env":"river","act":"waterFight","hero":"zhangshun","foe":"villain","prop":"boat","sign":"無為軍","sfx":"活捉黃文炳！","lines":["自家宅院怎麼著火了？","梁山水軍江心攔截！","浪裡白跳活捉奸賊！"]}
+  hd2d: {"env":"river","act":"waterFight","hero":"zhangshun","foe":"villain","prop":"boat","sign":"無為軍","sfx":"活捉黃文炳！","lines":["自家宅院怎麼著火了？","梁山水軍江心攔截！","浪裡白跳活捉奸賊！"],"foeName":"黃文炳"}
 },
 /* ───────────── 第 42 話 ───────────── */
 {
@@ -2469,7 +2510,7 @@ const episodes = [
   ],
   quote: '「別人躲追兵只能祈禱別被發現，宋江躲進廟裡直接領到天命主線任務。」',
   themeEffect: 'fireflies',
-  hd2d: {"env":"celestial","act":"thunderCast","hero":"girl","foe":"songjiang","prop":"scroll","sign":"玄女廟","sfx":"天賜三卷天書！","lines":["星主躲進神廚暫避！","九天玄女親授天書！","替天行道輔國安民！"]}
+  hd2d: {"env":"celestial","act":"thunderCast","hero":"girl","foe":"songjiang","prop":"scroll","sign":"玄女廟","sfx":"天賜三卷天書！","lines":["星主躲進神廚暫避！","九天玄女親授天書！","替天行道輔國安民！"],"heroName":"九天玄女"}
 },
 /* ───────────── 第 43 話 ───────────── */
 {
@@ -2499,7 +2540,7 @@ const episodes = [
   ],
   quote: '「真朋友不需要長期面試，街頭替你出一次拳就夠了。」',
   themeEffect: 'dust',
-  hd2d: {"env":"city","act":"threePunch","hero":"shixiu","foe":"guard","ally":"yangzhi","prop":"none","sign":"薊州長街","sfx":"拚命三郎救義兄！","lines":["十幾個地痞欺負一人？","看拚命三郎飛腳解圍！","楊雄石秀長街結拜！"]}
+  hd2d: {"env":"city","act":"threePunch","hero":"shixiu","foe":"zhengtu","ally":"yangzhi","prop":"none","sign":"薊州長街","sfx":"拚命三郎救義兄！","lines":["十幾個地痞欺負一人？","看拚命三郎飛腳解圍！","楊雄石秀長街結拜！"],"foeName":"地痞惡霸"}
 },
 /* ───────────── 第 45 話 ───────────── */
 {
@@ -2514,7 +2555,7 @@ const episodes = [
   ],
   quote: '「真兄弟不只在街頭幫你打架，就算被趕出門也要幫你查出真相。」',
   themeEffect: 'fireflies',
-  hd2d: {"env":"nightRoad","act":"slashDuel","hero":"shixiu","foe":"taoist","prop":"none","sign":"五更暗巷","sfx":"智抓壞和尚！","lines":["五更敲木魚必有鬼！","暗巷埋伏人贓俱獲！","拿回鐵證喚醒大哥！"]}
+  hd2d: {"env":"nightRoad","act":"slashDuel","hero":"shixiu","foe":"taoist","prop":"none","sign":"五更暗巷","sfx":"智抓壞和尚！","lines":["五更敲木魚必有鬼！","暗巷埋伏人贓俱獲！","拿回鐵證喚醒大哥！"],"foeName":"裴如海"}
 },
 /* ───────────── 第 46 話 ───────────── */
 {
@@ -2529,7 +2570,7 @@ const episodes = [
   ],
   quote: '「誰能想到，梁山史上最大規模攻堅戰的導火線，竟是一鍋半夜雞湯。」',
   themeEffect: 'fire',
-  hd2d: {"env":"fireTemple","act":"stealRun","hero":"shiqian","foe":"guard","ally":"shixiu","prop":"fire","sign":"祝家店","sfx":"偷雞燒祝家店！","lines":["半夜燉隻大公雞真香！","竟敢偷雞？快抓賊！","放火突圍上梁山求救！"]}
+  hd2d: {"env":"fireTemple","act":"stealRun","hero":"shiqian","foe":"guard","ally":"shixiu","prop":"fire","sign":"祝家店","sfx":"偷雞燒祝家店！","lines":["半夜燉隻大公雞真香！","竟敢偷雞？快抓賊！","放火突圍上梁山求救！"],"foeName":"祝家莊丁"}
 },
 /* ───────────── 第 47 話 ───────────── */
 {
@@ -2544,7 +2585,7 @@ const episodes = [
   ],
   quote: '「攻打迷宮城堡第一步：別急著衝鋒，先找在地老伯問導航！」',
   themeEffect: 'leaves',
-  hd2d: {"env":"mist","act":"sweepDuel","hero":"shixiu","foe":"guard","ally":"songjiang","prop":"willow","sign":"盤陀迷陣","sfx":"破白楊樹迷陣！","lines":["這迷宮怎麼繞不出去？","記住！見白楊樹就轉彎！","箭滅紅燈順利突圍！"]}
+  hd2d: {"env":"mist","act":"sweepDuel","hero":"shixiu","foe":"guard","ally":"songjiang","prop":"willow","sign":"盤陀迷陣","sfx":"破白楊樹迷陣！","lines":["這迷宮怎麼繞不出去？","記住！見白楊樹就轉彎！","箭滅紅燈順利突圍！"],"foeName":"祝家莊軍"}
 },
 /* ───────────── 第 48 話 ───────────── */
 {
@@ -2559,7 +2600,7 @@ const episodes = [
   ],
   quote: '「誰說水滸都是糙漢？一丈青雙刀一出，男將差點全軍覆沒。」',
   themeEffect: 'petals',
-  hd2d: {"env":"arena","act":"horseDuel","hero":"husanniang","foe":"villain","prop":"flag","sign":"扈家莊前","sfx":"一丈青雙刀！","lines":["讓我王矮虎先上！","日月雙刀手到擒來！","豹子頭林沖陣前生擒！"]}
+  hd2d: {"env":"arena","act":"horseDuel","hero":"husanniang","foe":"zhoutong","prop":"flag","sign":"扈家莊前","sfx":"一丈青雙刀！","lines":["讓我王矮虎先上！","日月雙刀手到擒來！","豹子頭林沖陣前生擒！"],"foeName":"王英"}
 },
 /* ───────────── 第 49 話 ───────────── */
 {
@@ -2574,7 +2615,7 @@ const episodes = [
   ],
   quote: '「有個母大蟲表姐有多安心？被關進死牢也能組團把牢門拆了。」',
   themeEffect: 'fireflies',
-  hd2d: {"env":"prison","act":"heroDuel","hero":"girl","foe":"guard","ally":"shixiu","prop":"none","sign":"登州大牢","sfx":"登州大劫牢！","lines":["表弟被誣陷關死牢！","母大蟲與病尉遲劫獄！","登州好漢齊投梁山！"]}
+  hd2d: {"env":"prison","act":"heroDuel","hero":"girl","foe":"guard","ally":"shixiu","prop":"none","sign":"登州大牢","sfx":"登州大劫牢！","lines":["表弟被誣陷關死牢！","母大蟲與病尉遲劫獄！","登州好漢齊投梁山！"],"heroName":"顧大嫂","foeName":"登州牢卒"}
 },
 /* ───────────── 第 50 話 ───────────── */
 {
@@ -2589,7 +2630,7 @@ const episodes = [
   ],
   quote: '「硬打兩次打不進的堡壘，吳軍師派一個內應五天就收工！」',
   themeEffect: 'fire',
-  hd2d: {"env":"city","act":"heroDuel","hero":"wuyong","foe":"guard","ally":"songjiang","prop":"flag","sign":"祝家莊","sfx":"三打祝家莊捷！","lines":["孫立內應潛入莊內！","雙掌連環裡應外合！","五十萬石糧草歸梁山！"]}
+  hd2d: {"env":"city","act":"heroDuel","hero":"wuyong","foe":"guard","ally":"songjiang","prop":"flag","sign":"祝家莊","sfx":"三打祝家莊捷！","lines":["孫立內應潛入莊內！","雙掌連環裡應外合！","五十萬石糧草歸梁山！"],"foeName":"祝家莊主"}
 },
 /* ───────────── 第 51 話 ───────────── */
 {
@@ -2604,7 +2645,7 @@ const episodes = [
   ],
   quote: '「美髯公一生放過晁蓋、宋江、雷橫，最後連自己也被逼上了梁山。」',
   themeEffect: 'leaves',
-  hd2d: {"env":"inn","act":"threePunch","hero":"zhutong","foe":"girl","prop":"none","sign":"鄆城戲院","sfx":"枷打白秀英！","lines":["竟然當眾羞辱我娘？","怒舉木枷砸翻惡霸！","朱仝義釋同上梁山！"]}
+  hd2d: {"env":"inn","act":"threePunch","hero":"zhutong","foe":"girl","prop":"none","sign":"鄆城戲院","sfx":"枷打白秀英！","lines":["竟然當眾羞辱我娘？","怒舉木枷砸翻惡霸！","朱仝義釋同上梁山！"],"foeName":"白秀英"}
 },
 /* ───────────── 第 52 話 ───────────── */
 {
@@ -2619,7 +2660,7 @@ const episodes = [
   ],
   quote: '「連丹書鐵券都不講理的惡霸，只好請黑旋風的拳頭跟他講道理。」',
   themeEffect: 'petals',
-  hd2d: {"env":"garden","act":"threePunch","hero":"likui","foe":"villain","ally":"chaijin","prop":"none","sign":"柴家花園","sfx":"怒打殷天錫！","lines":["連丹書鐵券都不認？","黑旋風鐵拳講道理！","柴大官人受困快求救！"]}
+  hd2d: {"env":"garden","act":"threePunch","hero":"likui","foe":"villain","ally":"chaijin","prop":"none","sign":"柴家花園","sfx":"怒打殷天錫！","lines":["連丹書鐵券都不認？","黑旋風鐵拳講道理！","柴大官人受困快求救！"],"foeName":"殷天錫"}
 },
 /* ───────────── 第 53 話 ───────────── */
 {
@@ -2634,7 +2675,7 @@ const episodes = [
   ],
   quote: '「黑旋風天不怕地不怕，唯獨怕遇上會吹仙風的老神仙。」',
   themeEffect: 'willow',
-  hd2d: {"env":"celestial","act":"thunderCast","hero":"taoist","foe":"likui","prop":"none","sign":"二仙山觀","sfx":"仙風吹飛鐵牛！","lines":["敢半夜偷劈老道？","拂塵一揮，仙風吹飛！","傳授公孫勝五雷正法！"]}
+  hd2d: {"env":"celestial","act":"thunderCast","hero":"taoist","foe":"likui","prop":"none","sign":"二仙山觀","sfx":"仙風吹飛鐵牛！","lines":["敢半夜偷劈老道？","拂塵一揮，仙風吹飛！","傳授公孫勝五雷正法！"],"heroName":"羅真人"}
 },
 /* ───────────── 第 54 話 ───────────── */
 {
@@ -2649,7 +2690,7 @@ const episodes = [
   ],
   quote: '「天上有入雲龍劈雷破妖法，井底有黑旋風搭籃救恩人。」',
   themeEffect: 'fire',
-  hd2d: {"env":"city","act":"thunderCast","hero":"gongsun","foe":"villain","ally":"likui","prop":"none","sign":"高唐州","sfx":"五雷破高廉！","lines":["高廉妖法休得猖狂！","五雷天心正法天降！","李逵坐籃井底救柴進！"]}
+  hd2d: {"env":"city","act":"thunderCast","hero":"gongsun","foe":"villain","ally":"likui","prop":"none","sign":"高唐州","sfx":"五雷破高廉！","lines":["高廉妖法休得猖狂！","五雷天心正法天降！","李逵坐籃井底救柴進！"],"foeName":"高廉"}
 },
 /* ───────────── 第 55 話 ───────────── */
 {
@@ -2724,7 +2765,7 @@ const episodes = [
   ],
   quote: '「論頂級角色扮演，吳用扮起朝廷欽差連太守都認不出來。」',
   themeEffect: 'willow',
-  hd2d: {"env":"river","act":"boatMeet","hero":"wuyong","foe":"villain","ally":"shijin","prop":"boat","sign":"西嶽渡口","sfx":"巧扮欽差救史進！","lines":["奉旨帶金鈴吊掛降香！","請賀太守上船接旨！","輕鬆活捉救出九紋龍！"]}
+  hd2d: {"env":"river","act":"boatMeet","hero":"wuyong","foe":"villain","ally":"shijin","prop":"boat","sign":"西嶽渡口","sfx":"巧扮欽差救史進！","lines":["奉旨帶金鈴吊掛降香！","請賀太守上船接旨！","輕鬆活捉救出九紋龍！"],"foeName":"賀太守"}
 },
 /* ───────────── 第 60 話 ───────────── */
 {
@@ -2739,7 +2780,7 @@ const episodes = [
   ],
   quote: '「一支黑夜裡的毒箭，帶走了托塔天王，也開啟了梁山新的考驗。」',
   themeEffect: 'ink',
-  hd2d: {"env":"nightRoad","act":"arrowSnipe","hero":"villain","foe":"chaogai","ally":"linchong","prop":"none","sign":"曾頭市夜","sfx":"曾頭市冷箭！","lines":["今晚親自踏平曾頭市！","糟糕！暗箭有毒中面！","捉史文恭者為梁山主！"]}
+  hd2d: {"env":"nightRoad","act":"arrowSnipe","hero":"huyanzhuo","foe":"chaogai","ally":"linchong","prop":"none","sign":"曾頭市夜","sfx":"曾頭市冷箭！","lines":["今晚親自踏平曾頭市！","糟糕！暗箭有毒中面！","捉史文恭者為梁山主！"],"heroName":"史文恭"}
 },
 /* ───────────── 第 61 話 ───────────── */
 {
@@ -2769,7 +2810,7 @@ const episodes = [
   ],
   quote: '「一個人喊出千軍萬馬的氣勢，拚命三郎這個綽號真不是叫假的！」',
   themeEffect: 'dust',
-  hd2d: {"env":"city","act":"heroDuel","hero":"shixiu","foe":"guard","ally":"lujunyi","prop":"none","sign":"大名法場","sfx":"石秀跳樓劫法場！","lines":["刀下留人！全夥在此！","二樓縱身跳入百兵陣！","燕青冷箭大軍速援！"]}
+  hd2d: {"env":"city","act":"heroDuel","hero":"shixiu","foe":"guard","ally":"lujunyi","prop":"none","sign":"大名法場","sfx":"石秀跳樓劫法場！","lines":["刀下留人！全夥在此！","二樓縱身跳入百兵陣！","燕青冷箭大軍速援！"],"foeName":"大名府兵"}
 },
 /* ───────────── 第 63 話 ───────────── */
 {
@@ -2814,7 +2855,7 @@ const episodes = [
   ],
   quote: '「把全書游泳冠軍綁起來丟進江裡，這強盜大概沒讀過前面幾回。」',
   themeEffect: 'snow',
-  hd2d: {"env":"river","act":"boatMeet","hero":"zhangshun","foe":"taoist","prop":"boat","sign":"揚子江雪","sfx":"踏雪請安道全！","lines":["哥哥背疽唯神醫能治！","踏雪渡江請安道全！","妙手回春宋江康復！"]}
+  hd2d: {"env":"river","act":"boatMeet","hero":"zhangshun","foe":"taoist","prop":"boat","sign":"揚子江雪","sfx":"踏雪請安道全！","lines":["哥哥背疽唯神醫能治！","踏雪渡江請安道全！","妙手回春宋江康復！"],"foeName":"安道全"}
 },
 /* ───────────── 第 66 話 ───────────── */
 {
@@ -2859,7 +2900,7 @@ const episodes = [
   ],
   quote: '「河北第一棍棒出手，只需一回合就替晁天王畫下圓滿句點。」',
   themeEffect: 'fireflies',
-  hd2d: {"env":"nightRoad","act":"horseDuel","hero":"lujunyi","foe":"villain","prop":"none","sign":"曾頭市道","sfx":"活捉史文恭！","lines":["史文恭休想趁夜逃走！","河北玉麒麟一槍戳翻！","生擒仇敵祭奠晁天王！"]}
+  hd2d: {"env":"nightRoad","act":"horseDuel","hero":"lujunyi","foe":"huyanzhuo","prop":"none","sign":"曾頭市道","sfx":"活捉史文恭！","lines":["史文恭休想趁夜逃走！","河北玉麒麟一槍戳翻！","生擒仇敵祭奠晁天王！"],"foeName":"史文恭"}
 },
 /* ───────────── 第 69 話 ───────────── */
 {
@@ -3026,7 +3067,7 @@ function endHTML() {
     <h2 class="end-title rv" style="--k:1">且聽下回分解</h2>
     <p class="end-next rv" style="--k:2">${more ? `下回：<b>第 ${pad(nextNo)} 話</b>　敬請期待（全 ${SERIES_TOTAL} 話）` : '全書完．一百零八條好漢，到此聚義'}</p>
     <div class="end-btns rv" style="--k:3"><button type="button" class="primary" data-go="0">↺ 從第 01 話重聽</button><button type="button" data-open-toc>打開章回目錄</button></div>
-    <p class="end-credit rv" style="--k:4">全部動畫皆為 HTML5 Canvas 2.5D 歧路旅人風格像素即時渲染。</p>
+    <p class="end-credit rv" style="--k:4">全部畫面皆為 HTML5 Canvas 2.5D 微縮景深與水彩立繪即時渲染 ‧ AI 測試非商業用途。</p>
   </div>
 </section>`;
 }
@@ -3035,16 +3076,63 @@ book.innerHTML = episodes.map(episodeHTML).join('') + endHTML();
 const pages = $$('.page', book);
 const WIDE = window.matchMedia('(min-aspect-ratio:5/4) and (min-width:640px)');
 
-/* 目錄 */
-const tocList = $('#tocList');
-tocList.innerHTML = episodes.map((ep, i) => `<li data-i="${i}"><button type="button" data-go="${i}"><span class="tn">${pad(ep.no)}</span><span class="tt"><b>${ep.title}</b><small>${ep.hui}｜${ep.origTitle}</small></span></button></li>`).join('') +
-  (episodes.length < SERIES_TOTAL ? `<li class="tbd">第 ${pad(episodes.length + 1)}～${pad(SERIES_TOTAL)} 話　說書人連夜趕稿中…</li>` : '');
+const gate = $('#gate'), toc = $('#toc'), nextBtn = $('#nextBtn'), toastEl = $('#toast');
+const PROG_KEY = 'shuihu_v2_last_ep';
+let cur = 0, hudIdx = -1, target = null, started = false, settleT = 0, toastT = 0;
+
+/* 目錄與即時搜尋 */
+const tocList = $('#tocList'), tocSearch = $('#tocSearch');
+const tocItems = episodes.map((ep, i) => ({
+  i, no: ep.no,
+  searchText: (`${pad(ep.no)} 第${ep.no}話 ${ep.title} ${ep.sub || ''} ${ep.hui || ''} ${ep.origTitle || ''} ${ep.hd2d && ep.hd2d.heroName || ''} ${ep.hd2d && ep.hd2d.foeName || ''}`).toLowerCase(),
+  html: `<li data-i="${i}"><button type="button" data-go="${i}"><span class="tn">${pad(ep.no)}</span><span class="tt"><b>${ep.title}</b><small>${ep.hui}｜${ep.origTitle}</small></span></button></li>`
+}));
+function renderToc(q = '') {
+  const kw = q.trim().toLowerCase();
+  const matched = kw ? tocItems.filter(it => it.searchText.includes(kw)) : tocItems;
+  tocList.innerHTML = matched.length
+    ? matched.map(it => it.html).join('') + (!kw && episodes.length < SERIES_TOTAL ? `<li class="tbd">第 ${pad(episodes.length + 1)}～${pad(SERIES_TOTAL)} 話　說書人連夜趕稿中…</li>` : '')
+    : '<li class="toc-empty">找不到符合的回目或角色，試試其他關鍵字吧！</li>';
+  $$('#tocList li[data-i]').forEach(li => li.classList.toggle('cur', +li.dataset.i === hudIdx));
+}
+renderToc();
+if (tocSearch) tocSearch.addEventListener('input', () => renderToc(tocSearch.value));
 
 /* =====================================================================
-   五、導覽、進場與 2.5D 視差互動
+   五、導覽、進場、進度記憶與 2.5D 視差互動
    ===================================================================== */
-const gate = $('#gate'), toc = $('#toc'), nextBtn = $('#nextBtn');
-let cur = 0, hudIdx = -1, target = null, started = false, settleT = 0;
+
+function showToast(msg) {
+  if (!toastEl) return;
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => toastEl.classList.remove('show'), 2400);
+}
+function readSavedIndex() {
+  const m = location.hash.match(/ep=(\d+)/i);
+  if (m) {
+    const idx = episodes.findIndex(e => e.no === Number(m[1]));
+    if (idx >= 0) return { idx, fromHash: true };
+  }
+  try {
+    const saved = Number(localStorage.getItem(PROG_KEY));
+    if (saved > 1) {
+      const idx = episodes.findIndex(e => e.no === saved);
+      if (idx > 0) return { idx, fromHash: false };
+    }
+  } catch (e) {}
+  return { idx: 0, fromHash: false };
+}
+function saveProgress(i) {
+  const ep = episodes[i];
+  if (!ep) return;
+  try { localStorage.setItem(PROG_KEY, String(ep.no)); } catch (e) {}
+  try {
+    const nextHash = '#ep=' + ep.no;
+    if (location.hash !== nextHash) history.replaceState(null, '', nextHash);
+  } catch (e) {}
+}
 
 function idxFromScroll() { const h = book.clientHeight || 1; return Math.max(0, Math.min(pages.length - 1, Math.round(book.scrollTop / h))); }
 function updateHud(i) {
@@ -3060,7 +3148,13 @@ function updateHud(i) {
   nextBtn.setAttribute('aria-label', i === pages.length - 1 ? '回到第一話' : '下一話');
   $('span', nextBtn).textContent = i === pages.length - 1 ? '回到開頭' : '下一話';
 }
-function goTo(i) { i = Math.max(0, Math.min(pages.length - 1, i)); target = i; book.scrollTo({ top: i * book.clientHeight, behavior: RM ? 'auto' : 'smooth' }); }
+function goTo(i, instant = false) {
+  i = Math.max(0, Math.min(pages.length - 1, i));
+  const farJump = instant || RM || Math.abs(i - idxFromScroll()) > 3;
+  target = i;
+  book.scrollTo({ top: i * book.clientHeight, behavior: farJump ? 'auto' : 'smooth' });
+  if (farJump) setTimeout(settle, 30);
+}
 function later(p, gen, sec, fn) { setTimeout(() => { if (p._gen === gen && p.classList.contains('active')) fn(); }, sec * 1000); }
 const stages = new Map();
 function getStage(i) {
@@ -3087,6 +3181,7 @@ function activate(i) {
   clean(p); void p.offsetWidth; p.classList.add('active');
   FX.set(ep ? ep.themeEffect : 'ink');
   if (ep) {
+    saveProgress(i);
     const st = getStage(i);
     if (st) { if (RM) st.drawStatic(); else st.start(); }
     // 智慧背景預載前後話數原畫與立繪，翻頁零延遲
@@ -3138,14 +3233,47 @@ function fit(p) {
 const fitAll = () => pages.forEach(fit);
 $$('.story').forEach(st => st.addEventListener('scroll', () => st.classList.toggle('at-end', st.scrollTop + st.clientHeight >= st.scrollHeight - 4), { passive: true }));
 
-/* 目錄開關 */
+/* 目錄開關與分享 */
 let lastFocus = null;
-function openToc() { lastFocus = document.activeElement; toc.classList.add('open'); updateHud(hudIdx < 0 ? 0 : hudIdx); const c = $('#tocList li.cur button') || $('#tocList button'); if (c) { c.scrollIntoView({ block: 'center' }); setTimeout(() => c.focus({ preventScroll: true }), 50); } }
+function openToc() {
+  lastFocus = document.activeElement;
+  if (tocSearch && tocSearch.value) { tocSearch.value = ''; renderToc(''); }
+  toc.classList.add('open');
+  updateHud(hudIdx < 0 ? 0 : hudIdx);
+  const c = $('#tocList li.cur button') || $('#tocList button');
+  if (c) { c.scrollIntoView({ block: 'center' }); setTimeout(() => c.focus({ preventScroll: true }), 50); }
+}
 function closeToc() { toc.classList.remove('open'); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 $('#tocBtn').addEventListener('click', openToc);
 $('#progBox').addEventListener('click', openToc);
 $('#progBox').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openToc(); } });
 toc.addEventListener('click', e => { if (e.target.closest('[data-close]')) closeToc(); });
+
+async function shareCurrent() {
+  const ep = episodes[cur];
+  const url = location.href;
+  const title = ep ? `水滸傳 第 ${pad(ep.no)} 話：${ep.title}` : '水滸傳 ‧ 全 71 話 2.5D微縮景深演出 × 水彩角色立繪';
+  const text = ep ? `《水滸傳》2.5D 說書漫畫版 — ${ep.title}` : '金聖歎七十回本現代說書重構，全 71 話跨裝置免安裝即看';
+  const isTouch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  if (isTouch && navigator.share) {
+    try { await navigator.share({ title, text, url }); return; } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  let copied = false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(url); copied = true; } catch (e) {}
+  }
+  if (!copied) {
+    const ta = document.createElement('textarea');
+    ta.value = url; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { copied = document.execCommand('copy'); } catch (_) {}
+    ta.remove();
+  }
+  showToast(copied ? '已複製本話連結，可直接貼到 LINE／FB 分享' : '請從網址列複製連結分享');
+}
+const shareBtn = $('#shareBtn');
+if (shareBtn) shareBtn.addEventListener('click', shareCurrent);
+
 function toggleCleanView() {
   const next = !HD2D.isCleanView();
   HD2D.setCleanView(next);
@@ -3159,22 +3287,35 @@ document.addEventListener('click', e => {
 });
 nextBtn.addEventListener('click', () => { const base = target !== null ? target : hudIdx; goTo(base >= pages.length - 1 ? 0 : base + 1); });
 
-/* 啟動 */
-function start() {
+/* 啟動（支援 URL #ep=N 與上次閱讀進度接續） */
+const initSaved = readSavedIndex();
+const gResume = $('#gResume');
+if (gResume && initSaved.idx > 0 && episodes[initSaved.idx]) {
+  const rEp = episodes[initSaved.idx];
+  gResume.hidden = false;
+  gResume.textContent = initSaved.fromHash
+    ? `直達分享章節：第 ${pad(rEp.no)} 話〈${rEp.title}〉`
+    : `↺ 接續上次進度：第 ${pad(rEp.no)} 話〈${rEp.title}〉`;
+  gResume.addEventListener('click', () => start(initSaved.idx));
+}
+function start(startIdx) {
   if (started) return;
   started = true;
   document.body.classList.add('started'); gate.classList.add('out'); setTimeout(() => { gate.hidden = true; }, 950);
+  const jumpIdx = typeof startIdx === 'number' ? startIdx : (initSaved.fromHash ? initSaved.idx : 0);
+  if (jumpIdx > 0) book.scrollTo({ top: jumpIdx * book.clientHeight, behavior: 'auto' });
   cur = idxFromScroll(); updateHud(cur);
   setTimeout(() => activate(cur), 260);
   try { book.focus({ preventScroll: true }); } catch (e) {}
 }
-$('#gOn').addEventListener('click', start);
+$('#gOn').addEventListener('click', () => start(initSaved.fromHash ? initSaved.idx : 0));
 
-/* 鍵盤 */
+/* 鍵盤（搜尋框打字時不觸發全域快捷鍵） */
 window.addEventListener('keydown', e => {
   if (!started || e.altKey || e.ctrlKey || e.metaKey) return;
   const k = e.key;
   if (toc.classList.contains('open')) { if (k === 'Escape') closeToc(); return; }
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   const onBtn = e.target.closest && e.target.closest('button,[role="button"]');
   if ((k === ' ' || k === 'Enter') && onBtn) return;
   const base = target !== null ? target : hudIdx;
